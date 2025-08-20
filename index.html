@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tic Tac Toe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap (optional) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Start Screen -->
+  <section id="startScreen" class="start-overlay">
+    <div class="start-card">
+      <h1 class="mb-3">Tic Tac Toe</h1>
+      <div class="row g-2 mb-3">
+        <div class="col-12 col-md-6">
+          <label class="form-label">Player X</label>
+          <input id="nameX" type="text" class="form-control form-control-lg" placeholder="Enter Player X name" />
+        </div>
+        <div class="col-12 col-md-6">
+          <label class="form-label">Player O</label>
+          <input id="nameO" type="text" class="form-control form-control-lg" placeholder="Enter Player O name" />
+        </div>
+      </div>
+      <button id="startBtn" class="btn btn-lg start-btn w-100">Start Game</button>
+      <p class="hint mt-3"> Leave blank to use defaults (Player X / Player O)</p>
+    </div>
+  </section>
+
+  <!-- Game -->
+<main class="game-wrapper" style="display: none;">
+  
+  <!-- Status above title -->
+  <p id="status" class="status text-center mb-3">
+     <span id="playerTurn">X</span>
+  </p>
+
+  <h1 class="title text-center mb-4">Tic Tac Toe</h1>
+
+  <!-- Scoreboard -->
+  <section class="scoreboard row g-3 justify-content-center mb-4">
+    <div class="col-12 col-md-3">
+      <div class="card stat x-card">
+        <div class="card-body text-center">
+          <div id="labelX" class="stat-label"> X Wins</div>
+          <div id="scoreX" class="stat-value">0</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-3">
+      <div class="card stat o-card">
+        <div class="card-body text-center">
+          <div id="labelO" class="stat-label"> O Wins</div>
+          <div id="scoreO" class="stat-value">0</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-3">
+      <div class="card stat draw-card">
+        <div class="card-body text-center">
+          <div class="stat-label">Draw</div>
+          <div id="scoreD" class="stat-value">0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Board -->
+  <section id="boardWrap" class="board" role="grid" aria-label="Tic Tac Toe Board">
+    <button class="cell" data-index="0" aria-label="Cell 1" role="gridcell"></button>
+    <button class="cell" data-index="1" aria-label="Cell 2" role="gridcell"></button>
+    <button class="cell" data-index="2" aria-label="Cell 3" role="gridcell"></button>
+    <button class="cell" data-index="3" aria-label="Cell 4" role="gridcell"></button>
+    <button class="cell" data-index="4" aria-label="Cell 5" role="gridcell"></button>
+    <button class="cell" data-index="5" aria-label="Cell 6" role="gridcell"></button>
+    <button class="cell" data-index="6" aria-label="Cell 7" role="gridcell"></button>
+    <button class="cell" data-index="7" aria-label="Cell 8" role="gridcell"></button>
+    <button class="cell" data-index="8" aria-label="Cell 9" role="gridcell"></button>
+  </section>
+
+  <!-- Controls -->
+  <div class="d-flex gap-2 justify-content-center mt-4">
+    <button id="resetGame" class="btn control-btn">Reset Game</button>
+    <button id="resetScores" class="btn control-btn outline">Reset Scores</button>
+  </div>
+</main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+:root {
+  --bg1: #3b0447;
+  --bg2: #1a093b;
+  --x: #4ade80;
+  --o: #60a5fa;
+  --draw: #fbbf24;
+  --card: #1f1b2e;
+  --cell: #f8fafc;
+  --cellHover: #eef2ff;
+  --win: #c7f9cc;
+  --text: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: radial-gradient(800px 600px at 20% 10%, var(--bg1), transparent),
+              radial-gradient(800px 600px at 80% 90%, var(--bg2), #0a0214);
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: white; /* theme ka primary heading color */
+}
+
+/* Start overlay */
+.start-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 2, 20, 0.95);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+}
+
+/* Game wrapper */
+.game-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Status */
+.status {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: white;
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Buttons */
+.start-btn {
+  background: #fff;
+  color: #0b1020;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 10px 16px;
+  border: none;
+  cursor: pointer;
+}
+.start-btn:hover {
+  background: #ddd;
+}
+
+/* Scoreboard */
+.scoreboard {
+  position: relative;
+  z-index: 5;
+}
+.scoreboard .card {
+  background: var(--card);
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.stat-label {
+  opacity: 1;
+  font-size: 0.9rem;
+  color: #fff;
+}
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+.x-card .stat-value { color: var(--x); }
+.o-card .stat-value { color: var(--o); }
+.draw-card .stat-value { color: var(--draw); }
+
+/* Board */
+.board {
+  width: min(92vw, 280px);
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.cell {
+  aspect-ratio: 1/1;
+  border-radius: 12px;
+  background: var(--cell);
+  font-size: 2rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.cell:hover {
+  background: var(--cellHover);
+}
+.cell.x { color: var(--x); background: #0b1020; }
+.cell.o { color: var(--o); background: #0b1020; }
+.cell.win {
+  background: var(--win) !important;
+  color: #0b1020 !important;
+}
+
+/* Controls */
+.control-btn {
+  background: #fff;
+  color: #0b1020;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 8px 16px;
+  border: none;
+  cursor: pointer;
+}
+.control-btn.outline {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,.35);
+}
+.control-btn.outline:hover {
+  background: rgba(255,255,255,.1);
+}
+
+/* Start Card */
+.start-card {
+  background: var(--card);
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  width: min(90%, 420px);
+  text-align: center;
+}
+
+.start-card h1 {
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--text);
+}
+
+.start-card .form-label {
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* 🔥 Input ek hi jagah define */
+.start-card input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
+.start-card input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.start-card .hint {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+}
